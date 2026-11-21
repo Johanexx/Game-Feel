@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1c">
+  <title>SPRING LAB — Game Feel Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Spring Lab inicio">
+        <span class="brand-mark">∿</span>
+        <span><strong>SPRING LAB</strong><small>GAME FEEL SIMULATOR</small></span>
+      </a>
+      <div class="top-status"><span class="live-dot"></span> SIMULACIÓN EN VIVO</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">LABORATORIO INTERACTIVO · ECUACIONES DIFERENCIALES</div>
+        <h1>Make motion <span>feel alive.</span></h1>
+        <p>Experimenta cómo un resorte amortiguado transforma una animación.<br class="desktop-only">
+          Toca el escenario, cambia los parámetros y observa la física.</p>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel stage-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">01 / PLAYGROUND</span><h2>Spring playground</h2></div>
+            <button id="resetBtn" class="icon-button" title="Reiniciar movimiento" aria-label="Reiniciar">↺</button>
+          </div>
+          <div class="stage-wrap">
+            <canvas id="stage" aria-label="Escenario interactivo. Toca para cambiar el destino."></canvas>
+            <div class="stage-hint"><span class="hint-dot"></span> Toca o haz clic para mover el destino</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span>POSICIÓN x</span><strong id="positionValue">0.00</strong></div>
+            <div class="metric"><span>VELOCIDAD x′</span><strong id="velocityValue">0.00</strong></div>
+            <div class="metric"><span>DESTINO x<sub>f</sub></span><strong id="targetValue">0.80</strong></div>
+          </div>
+          <div class="compare-row">
+            <div><span class="legend spring-legend"></span>Resorte amortiguado</div>
+            <div><span class="legend linear-legend"></span>Interpolación lineal</div>
+            <label class="toggle"><input id="compareToggle" type="checkbox" checked><span></span><b>Comparar</b></label>
+          </div>
+        </article>
+
+        <aside class="panel controls-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">02 / PARAMETERS</span><h2>Physics controls</h2></div>
+          </div>
+          <div class="control-block">
+            <div class="control-label"><label for="omega">Rapidez <i>ω</i></label><output id="omegaOut">8.0</output></div>
+            <input id="omega" type="range" min="2" max="18" step="0.5" value="8">
+            <div class="range-ends"><span>Lento</span><span>Rápido</span></div>
+          </div>
+          <div class="control-block">
+            <div class="control-label"><label for="zeta">Amortiguamiento <i>ζ</i></label><output id="zetaOut">0.50</output></div>
+            <input id="zeta" type="range" min="0" max="2.5" step="0.05" value="0.5">
+            <div class="range-ends"><span>Más rebote</span><span>Sin rebote</span></div>
+          </div>
+          <div class="regime-card" id="regimeCard">
+            <span class="regime-icon">≈</span>
+            <div><strong id="regimeName">Subamortiguado</strong><p id="regimeDesc">Oscila y puede sobrepasar el destino.</p></div>
+          </div>
+          <div class="preset-title">PRESETS DE FÍSICA</div>
+          <div class="preset-grid">
+            <button class="preset" data-zeta="0.3"><span class="preset-symbol">〰</span><strong>Rebote</strong><small>ζ = 0.3</small></button>
+            <button class="preset" data-zeta="1"><span class="preset-symbol">◎</span><strong>Crítico</strong><small>ζ = 1</small></button>
+            <button class="preset" data-zeta="2"><span class="preset-symbol">⌁</span><strong>Pesado</strong><small>ζ = 2</small></button>
+          </div>
+          <div class="control-note"><span>ⓘ</span> Prueba <b>ζ = 0.3, 1 y 2</b>, como en el modelo del proyecto.</div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel graph-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">03 / ANALYTICAL VIEW</span><h2>Posición vs. tiempo</h2></div>
+            <span class="mini-badge">x(t)</span>
+          </div>
+          <canvas id="graph" aria-label="Gráfica de posición contra tiempo"></canvas>
+          <div class="graph-legend"><span><i class="legend spring-legend"></i>Resorte: solución analítica</span><span><i class="legend target-legend"></i>Destino</span></div>
+        </article>
+        <article class="panel applications-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">04 / GAME FEEL</span><h2>Motion presets</h2></div>
+          </div>
+          <div class="application-list">
+            <button class="application active" data-app="camera"><span class="app-icon">◉</span><span><strong>Cámara</strong><small>Seguimiento suave · ζ = 1</small></span><span class="app-arrow">↗</span></button>
+            <button class="application" data-app="menu"><span class="app-icon">▰</span><span><strong>Menú / botón</strong><small>Pequeño rebote · ζ = 0.5</small></span><span class="app-arrow">↗</span></button>
+            <button class="application" data-app="health"><span class="app-icon">♥</span><span><strong>Barra de vida</strong><small>Movimiento pesado · ζ = 2</small></span><span class="app-arrow">↗</span></button>
+          </div>
+          <p class="app-explanation" id="appExplanation">Una cámara necesita perseguir al personaje sin rebotar demasiado para evitar una sensación incómoda.</p>
+        </article>
+      </section>
+
+      <section class="formula-strip">
+        <div><span class="section-kicker">THE MATH BEHIND THE FEEL</span><h2>El resorte no es magia.<br><span>Es una ecuación diferencial.</span></h2></div>
+        <div class="formula">x″ + 2ζωx′ + ω²(x − x<sub>f</sub>) = 0</div>
+        <p>ω controla la rapidez · ζ controla el amortiguamiento · x<sub>f</sub> es el destino</p>
+      </section>
+    </main>
+
+    <footer><span>SPRING LAB · Proyecto 4</span><span>Hecho para explorar la física del movimiento</span></footer>
+  </div>
+  <script src="js/spring.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

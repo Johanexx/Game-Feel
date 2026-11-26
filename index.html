@@ -1,114 +1,609 @@
+
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090e1c">
+
   <title>SPRING LAB — Game Feel Simulator</title>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <div class="app-shell">
+
+    <!-- =====================================
+         HEADER
+         ===================================== -->
+
     <header class="topbar">
       <a class="brand" href="#" aria-label="Spring Lab inicio">
         <span class="brand-mark">∿</span>
-        <span><strong>SPRING LAB</strong><small>GAME FEEL SIMULATOR</small></span>
+
+        <span>
+          <strong>SPRING LAB</strong>
+          <small>GAME FEEL SIMULATOR</small>
+        </span>
       </a>
-      <div class="top-status"><span class="live-dot"></span> SIMULACIÓN EN VIVO</div>
+
+      <div class="top-status">
+        <span class="live-dot"></span>
+        SIMULACIÓN EN VIVO
+      </div>
     </header>
 
+
+    <!-- =====================================
+         NAVEGACIÓN ENTRE MODOS
+         ===================================== -->
+
+    <nav class="game-tabs">
+      <button class="game-tab active" data-tab="lab">
+        🧪 Laboratorio
+      </button>
+
+      <button class="game-tab" data-tab="springShot">
+        🎯 SpringShot
+      </button>
+
+      <button class="game-tab" data-tab="springMaster">
+        🌀 Spring Master
+      </button>
+    </nav>
+
+
     <main>
-      <section class="hero">
-        <div class="eyebrow">LABORATORIO INTERACTIVO · ECUACIONES DIFERENCIALES</div>
-        <h1>Make motion <span>feel alive.</span></h1>
-        <p>Experimenta cómo un resorte amortiguado transforma una animación.<br class="desktop-only">
-          Toca el escenario, cambia los parámetros y observa la física.</p>
+
+      <!-- =====================================
+           MODO 1: LABORATORIO ORIGINAL
+           ===================================== -->
+
+      <section id="tab-lab" class="tab-panel active">
+
+        <section class="hero">
+          <div class="eyebrow">
+            LABORATORIO INTERACTIVO · ECUACIONES DIFERENCIALES
+          </div>
+
+          <h1>
+            Make motion <span>feel alive.</span>
+          </h1>
+
+          <p>
+            Experimenta cómo un resorte amortiguado transforma
+            una animación.<br class="desktop-only">
+
+            Toca el escenario, cambia los parámetros
+            y observa la física.
+          </p>
+        </section>
+
+
+        <!-- PLAYGROUND Y CONTROLES -->
+
+        <section class="main-grid">
+
+          <article class="panel stage-panel">
+
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">01 / PLAYGROUND</span>
+                <h2>Spring playground</h2>
+              </div>
+
+              <button
+                id="resetBtn"
+                class="icon-button"
+                title="Reiniciar movimiento"
+                aria-label="Reiniciar">
+                ↺
+              </button>
+            </div>
+
+            <div class="stage-wrap">
+              <canvas
+                id="stage"
+                aria-label="Escenario interactivo. Toca para cambiar el destino.">
+              </canvas>
+
+              <div class="stage-hint">
+                <span class="hint-dot"></span>
+                Toca o haz clic para mover el destino
+              </div>
+            </div>
+
+            <div class="metrics">
+
+              <div class="metric">
+                <span>POSICIÓN x</span>
+                <strong id="positionValue">0.00</strong>
+              </div>
+
+              <div class="metric">
+                <span>VELOCIDAD x′</span>
+                <strong id="velocityValue">0.00</strong>
+              </div>
+
+              <div class="metric">
+                <span>DESTINO x<sub>f</sub></span>
+                <strong id="targetValue">0.80</strong>
+              </div>
+
+            </div>
+
+            <div class="compare-row">
+              <div>
+                <span class="legend spring-legend"></span>
+                Resorte amortiguado
+              </div>
+
+              <div>
+                <span class="legend linear-legend"></span>
+                Interpolación lineal
+              </div>
+
+              <label class="toggle">
+                <input id="compareToggle" type="checkbox" checked>
+                <span></span>
+                <b>Comparar</b>
+              </label>
+            </div>
+
+          </article>
+
+
+          <!-- CONTROLES DE FÍSICA -->
+
+          <aside class="panel controls-panel">
+
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">02 / PARAMETERS</span>
+                <h2>Physics controls</h2>
+              </div>
+            </div>
+
+            <div class="control-block">
+
+              <div class="control-label">
+                <label for="omega">
+                  Rapidez <i>ω</i>
+                </label>
+
+                <output id="omegaOut">8.0</output>
+              </div>
+
+              <input
+                id="omega"
+                type="range"
+                min="2"
+                max="18"
+                step="0.5"
+                value="8">
+
+              <div class="range-ends">
+                <span>Lento</span>
+                <span>Rápido</span>
+              </div>
+
+            </div>
+
+
+            <div class="control-block">
+
+              <div class="control-label">
+                <label for="zeta">
+                  Amortiguamiento <i>ζ</i>
+                </label>
+
+                <output id="zetaOut">0.50</output>
+              </div>
+
+              <input
+                id="zeta"
+                type="range"
+                min="0"
+                max="2.5"
+                step="0.05"
+                value="0.5">
+
+              <div class="range-ends">
+                <span>Más rebote</span>
+                <span>Sin rebote</span>
+              </div>
+
+            </div>
+
+
+            <div class="regime-card" id="regimeCard">
+
+              <span class="regime-icon">≈</span>
+
+              <div>
+                <strong id="regimeName">Subamortiguado</strong>
+
+                <p id="regimeDesc">
+                  Oscila y puede sobrepasar el destino.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="preset-title">
+              PRESETS DE FÍSICA
+            </div>
+
+            <div class="preset-grid">
+
+              <button class="preset" data-zeta="0.3">
+                <span class="preset-symbol">〰</span>
+                <strong>Rebote</strong>
+                <small>ζ = 0.3</small>
+              </button>
+
+              <button class="preset" data-zeta="1">
+                <span class="preset-symbol">◎</span>
+                <strong>Crítico</strong>
+                <small>ζ = 1</small>
+              </button>
+
+              <button class="preset" data-zeta="2">
+                <span class="preset-symbol">⌁</span>
+                <strong>Pesado</strong>
+                <small>ζ = 2</small>
+              </button>
+
+            </div>
+
+
+            <div class="control-note">
+              <span>ⓘ</span>
+              Prueba <b>ζ = 0.3, 1 y 2</b>,
+              como en el modelo del proyecto.
+            </div>
+
+          </aside>
+
+        </section>
+
+
+        <!-- GRÁFICA Y APLICACIONES -->
+
+        <section class="lower-grid">
+
+          <article class="panel graph-panel">
+
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">03 / ANALYTICAL VIEW</span>
+                <h2>Posición vs. tiempo</h2>
+              </div>
+
+              <span class="mini-badge">x(t)</span>
+            </div>
+
+            <canvas
+              id="graph"
+              aria-label="Gráfica de posición contra tiempo">
+            </canvas>
+
+            <div class="graph-legend">
+              <span>
+                <i class="legend spring-legend"></i>
+                Resorte: solución analítica
+              </span>
+
+              <span>
+                <i class="legend target-legend"></i>
+                Destino
+              </span>
+            </div>
+
+          </article>
+
+
+          <article class="panel applications-panel">
+
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">04 / GAME FEEL</span>
+                <h2>Motion presets</h2>
+              </div>
+            </div>
+
+            <div class="application-list">
+
+              <button class="application active" data-app="camera">
+                <span class="app-icon">◉</span>
+
+                <span>
+                  <strong>Cámara</strong>
+                  <small>Seguimiento suave · ζ = 1</small>
+                </span>
+
+                <span class="app-arrow">↗</span>
+              </button>
+
+
+              <button class="application" data-app="menu">
+                <span class="app-icon">▰</span>
+
+                <span>
+                  <strong>Menú / botón</strong>
+                  <small>Pequeño rebote · ζ = 0.5</small>
+                </span>
+
+                <span class="app-arrow">↗</span>
+              </button>
+
+
+              <button class="application" data-app="health">
+                <span class="app-icon">♥</span>
+
+                <span>
+                  <strong>Barra de vida</strong>
+                  <small>Movimiento pesado · ζ = 2</small>
+                </span>
+
+                <span class="app-arrow">↗</span>
+              </button>
+
+            </div>
+
+            <p class="app-explanation" id="appExplanation">
+              Una cámara necesita perseguir al personaje
+              sin rebotar demasiado para evitar una
+              sensación incómoda.
+            </p>
+
+          </article>
+
+        </section>
+
+
+        <!-- ECUACIÓN PRINCIPAL -->
+
+        <section class="formula-strip">
+
+          <div>
+            <span class="section-kicker">
+              THE MATH BEHIND THE FEEL
+            </span>
+
+            <h2>
+              El resorte no es magia.<br>
+              <span>Es una ecuación diferencial.</span>
+            </h2>
+          </div>
+
+          <div class="formula">
+            x″ + 2ζωx′ + ω²(x − x<sub>f</sub>) = 0
+          </div>
+
+          <p>
+            ω controla la rapidez ·
+            ζ controla el amortiguamiento ·
+            x<sub>f</sub> es el destino
+          </p>
+
+        </section>
+
       </section>
 
-      <section class="main-grid">
-        <article class="panel stage-panel">
-          <div class="panel-heading">
-            <div><span class="section-kicker">01 / PLAYGROUND</span><h2>Spring playground</h2></div>
-            <button id="resetBtn" class="icon-button" title="Reiniciar movimiento" aria-label="Reiniciar">↺</button>
-          </div>
-          <div class="stage-wrap">
-            <canvas id="stage" aria-label="Escenario interactivo. Toca para cambiar el destino."></canvas>
-            <div class="stage-hint"><span class="hint-dot"></span> Toca o haz clic para mover el destino</div>
-          </div>
-          <div class="metrics">
-            <div class="metric"><span>POSICIÓN x</span><strong id="positionValue">0.00</strong></div>
-            <div class="metric"><span>VELOCIDAD x′</span><strong id="velocityValue">0.00</strong></div>
-            <div class="metric"><span>DESTINO x<sub>f</sub></span><strong id="targetValue">0.80</strong></div>
-          </div>
-          <div class="compare-row">
-            <div><span class="legend spring-legend"></span>Resorte amortiguado</div>
-            <div><span class="legend linear-legend"></span>Interpolación lineal</div>
-            <label class="toggle"><input id="compareToggle" type="checkbox" checked><span></span><b>Comparar</b></label>
-          </div>
-        </article>
 
-        <aside class="panel controls-panel">
-          <div class="panel-heading">
-            <div><span class="section-kicker">02 / PARAMETERS</span><h2>Physics controls</h2></div>
+      <!-- =====================================
+           MODO 2: SPRINGSHOT
+           ===================================== -->
+
+      <section id="tab-springShot" class="tab-panel">
+
+        <div class="game-heading">
+
+          <div class="eyebrow">
+            05 / ELASTIC LAUNCH
           </div>
-          <div class="control-block">
-            <div class="control-label"><label for="omega">Rapidez <i>ω</i></label><output id="omegaOut">8.0</output></div>
-            <input id="omega" type="range" min="2" max="18" step="0.5" value="8">
-            <div class="range-ends"><span>Lento</span><span>Rápido</span></div>
+
+          <h1>SPRINGSHOT</h1>
+
+          <p>
+            Estira el resorte, apunta y lanza.
+            ¡Derriba los objetivos!
+          </p>
+
+        </div>
+
+
+        <div class="game-card">
+
+          <canvas id="shotCanvas"></canvas>
+
+          <div class="game-controls">
+
+            <button id="shotReset">
+              Reiniciar nivel
+            </button>
+
+            <span id="shotStatus">
+              Arrastra la pelota para apuntar
+            </span>
+
           </div>
-          <div class="control-block">
-            <div class="control-label"><label for="zeta">Amortiguamiento <i>ζ</i></label><output id="zetaOut">0.50</output></div>
-            <input id="zeta" type="range" min="0" max="2.5" step="0.05" value="0.5">
-            <div class="range-ends"><span>Más rebote</span><span>Sin rebote</span></div>
+
+        </div>
+
+
+        <div class="theory-card">
+
+          <h2>La física del lanzamiento</h2>
+
+          <p>
+            Al estirar el resorte almacenamos energía
+            potencial elástica. Al soltarlo, esa energía
+            se transforma en energía cinética.
+          </p>
+
+          <div class="equation">
+            F = -kx
           </div>
-          <div class="regime-card" id="regimeCard">
-            <span class="regime-icon">≈</span>
-            <div><strong id="regimeName">Subamortiguado</strong><p id="regimeDesc">Oscila y puede sobrepasar el destino.</p></div>
+
+          <p>
+            Ley de Hooke: la fuerza restauradora es
+            proporcional al desplazamiento y apunta
+            hacia el equilibrio.
+          </p>
+
+          <div class="equation">
+            Ep = ½kx²
           </div>
-          <div class="preset-title">PRESETS DE FÍSICA</div>
-          <div class="preset-grid">
-            <button class="preset" data-zeta="0.3"><span class="preset-symbol">〰</span><strong>Rebote</strong><small>ζ = 0.3</small></button>
-            <button class="preset" data-zeta="1"><span class="preset-symbol">◎</span><strong>Crítico</strong><small>ζ = 1</small></button>
-            <button class="preset" data-zeta="2"><span class="preset-symbol">⌁</span><strong>Pesado</strong><small>ζ = 2</small></button>
+
+          <p>
+            Energía potencial elástica almacenada.
+            Cuanto más estiramos el resorte,
+            más energía acumula.
+          </p>
+
+          <div id="shotExplanation" class="live-explanation">
+            Estira la pelota para observar
+            la energía almacenada.
           </div>
-          <div class="control-note"><span>ⓘ</span> Prueba <b>ζ = 0.3, 1 y 2</b>, como en el modelo del proyecto.</div>
-        </aside>
+
+        </div>
+
       </section>
 
-      <section class="lower-grid">
-        <article class="panel graph-panel">
-          <div class="panel-heading">
-            <div><span class="section-kicker">03 / ANALYTICAL VIEW</span><h2>Posición vs. tiempo</h2></div>
-            <span class="mini-badge">x(t)</span>
+
+      <!-- =====================================
+           MODO 3: SPRING MASTER
+           ===================================== -->
+
+      <section id="tab-springMaster" class="tab-panel">
+
+        <div class="game-heading">
+
+          <div class="eyebrow">
+            06 / SPRING CONTROL CHALLENGE
           </div>
-          <canvas id="graph" aria-label="Gráfica de posición contra tiempo"></canvas>
-          <div class="graph-legend"><span><i class="legend spring-legend"></i>Resorte: solución analítica</span><span><i class="legend target-legend"></i>Destino</span></div>
-        </article>
-        <article class="panel applications-panel">
-          <div class="panel-heading">
-            <div><span class="section-kicker">04 / GAME FEEL</span><h2>Motion presets</h2></div>
+
+          <h1>SPRING MASTER</h1>
+
+          <p>
+            Controla el resorte y lleva la pelota
+            hasta la zona objetivo.
+          </p>
+
+        </div>
+
+
+        <div class="game-card">
+
+          <canvas id="masterCanvas"></canvas>
+
+          <div class="master-controls">
+
+            <label>
+              Frecuencia angular ω:
+              <strong id="omegaValue">5.0</strong>
+
+              <input
+                id="omegaSlider"
+                type="range"
+                min="1"
+                max="12"
+                step="0.1"
+                value="5">
+            </label>
+
+
+            <label>
+              Amortiguamiento ζ:
+              <strong id="zetaValue">0.5</strong>
+
+              <input
+                id="zetaSlider"
+                type="range"
+                min="0.1"
+                max="2"
+                step="0.05"
+                value="0.5">
+            </label>
+
+
+            <button id="masterStart">
+              ¡Intentar!
+            </button>
+
+            <button id="masterReset">
+              Reiniciar
+            </button>
+
+            <p id="masterStatus">
+              Ajusta los parámetros y presiona ¡Intentar!
+            </p>
+
           </div>
-          <div class="application-list">
-            <button class="application active" data-app="camera"><span class="app-icon">◉</span><span><strong>Cámara</strong><small>Seguimiento suave · ζ = 1</small></span><span class="app-arrow">↗</span></button>
-            <button class="application" data-app="menu"><span class="app-icon">▰</span><span><strong>Menú / botón</strong><small>Pequeño rebote · ζ = 0.5</small></span><span class="app-arrow">↗</span></button>
-            <button class="application" data-app="health"><span class="app-icon">♥</span><span><strong>Barra de vida</strong><small>Movimiento pesado · ζ = 2</small></span><span class="app-arrow">↗</span></button>
+
+        </div>
+
+
+        <div class="theory-card">
+
+          <h2>El resorte como sistema dinámico</h2>
+
+          <div class="equation">
+            x″ + 2ζωx′ + ω²(x − x<sub>t</sub>) = 0
           </div>
-          <p class="app-explanation" id="appExplanation">Una cámara necesita perseguir al personaje sin rebotar demasiado para evitar una sensación incómoda.</p>
-        </article>
+
+          <p>
+            ω controla la rapidez de respuesta.
+            ζ controla cuánto rebota el movimiento.
+            x<sub>t</sub> representa la posición objetivo.
+          </p>
+
+          <div id="masterExplanation" class="live-explanation">
+            Cambia los parámetros para modificar
+            el movimiento.
+          </div>
+
+        </div>
+
       </section>
 
-      <section class="formula-strip">
-        <div><span class="section-kicker">THE MATH BEHIND THE FEEL</span><h2>El resorte no es magia.<br><span>Es una ecuación diferencial.</span></h2></div>
-        <div class="formula">x″ + 2ζωx′ + ω²(x − x<sub>f</sub>) = 0</div>
-        <p>ω controla la rapidez · ζ controla el amortiguamiento · x<sub>f</sub> es el destino</p>
-      </section>
     </main>
 
-    <footer><span>SPRING LAB · Proyecto 4</span><span>Hecho para explorar la física del movimiento</span></footer>
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+
+    <footer>
+      <span>SPRING LAB · Proyecto 4</span>
+
+      <span>
+        Hecho para explorar la física del movimiento
+      </span>
+    </footer>
+
   </div>
+
+
+  <!-- =====================================
+       JAVASCRIPT ORIGINAL
+       ===================================== -->
+
   <script src="js/spring.js"></script>
   <script src="js/graph.js"></script>
   <script src="js/playground.js"></script>
   <script src="js/app.js"></script>
+
+
+  <!-- =====================================
+       JAVASCRIPT DE LOS JUEGOS
+       ===================================== -->
+
+  <script src="js/games.js"></script>
+
 </body>
 </html>

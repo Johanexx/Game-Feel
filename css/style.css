@@ -39,6 +39,185 @@ input[type=range]{width:100%;accent-color:var(--cyan);margin:18px 0 8px;cursor:p
 .graph-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:7px}.graph-legend span{display:flex;align-items:center;gap:7px}
 .application-list{display:flex;flex-direction:column;gap:8px}.application{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#0d1626;border:1px solid #243149;border-radius:12px;padding:12px;color:inherit}.application.active,.application:hover{border-color:#526184;background:#141f33}.app-icon{display:grid;place-items:center;width:35px;height:35px;background:#1b2940;border-radius:10px;color:var(--violet);font-size:17px}.application strong{display:block;font-size:12px}.application small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.app-arrow{margin-left:auto;color:#6e7f9c}.app-explanation{font-size:11px;line-height:1.7;color:#95a3bb;margin:13px 2px 0}
 .formula-strip{margin:18px 0 28px;padding:27px 30px;border:1px solid #2b3b54;border-radius:18px;background:linear-gradient(110deg,#101c30,#11172a);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.formula-strip h2{font-size:22px;line-height:1.35;letter-spacing:-.6px;margin:8px 0}.formula-strip h2 span{color:var(--cyan)}.formula{font:clamp(16px,2vw,22px) 'DM Mono',monospace;color:#d9e9ff;white-space:nowrap}.formula-strip p{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
+
+/* =====================================
+   PESTAÑAS DE SPRING LAB
+   ===================================== */
+
+.game-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px auto;
+  padding: 0 12px;
+}
+
+.game-tab {
+  border: 1px solid #35436a;
+  background: #141c35;
+  color: #cbd5e1;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.game-tab:hover {
+  transform: translateY(-2px);
+  border-color: #8b5cf6;
+}
+
+.game-tab.active {
+  color: white;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  border-color: transparent;
+  box-shadow: 0 0 22px #7c3aed55;
+}
+
+.tab-panel {
+  display: none;
+  width: min(1100px, 94%);
+  margin: 0 auto 50px;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.game-heading {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.game-heading h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #a78bfa;
+  margin-bottom: 10px;
+}
+
+.game-heading p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+.game-card,
+.theory-card {
+  background: #111a32;
+  border: 1px solid #2c395c;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 15px 40px #00000025;
+}
+
+#shotCanvas,
+#masterCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  touch-action: none;
+  background: #10172f;
+}
+
+.game-controls,
+.master-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.game-controls button,
+.master-controls button {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-controls span,
+.master-controls p {
+  color: #cbd5e1;
+}
+
+.master-controls label {
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.master-controls input[type="range"] {
+  width: 100%;
+  accent-color: #a78bfa;
+}
+
+.theory-card h2 {
+  color: #a78bfa;
+  margin-bottom: 15px;
+}
+
+.theory-card p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.equation {
+  background: #080e20;
+  border: 1px solid #303c60;
+  color: #67e8f9;
+  text-align: center;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 800;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.live-explanation {
+  background: #1c2947;
+  border-left: 4px solid #a78bfa;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .game-tab {
+    flex: 1 1 40%;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .game-card,
+  .theory-card {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .game-controls {
+    flex-direction: column;
+  }
+
+  .master-controls label {
+    min-width: 100%;
+  }
+}
+
 footer{display:flex;justify-content:space-between;border-top:1px solid #1d293d;padding:22px 0 28px;color:#64738d;font:10px 'DM Mono',monospace;letter-spacing:.5px}
 @media(max-width:900px){.main-grid,.lower-grid{grid-template-columns:1fr}.controls-panel{min-height:unset}.formula-strip{grid-template-columns:1fr}.formula{white-space:normal;margin:10px 0}.formula-strip p{grid-column:auto}}
 @media(max-width:560px){.app-shell{padding:0 13px}.topbar{height:70px}.top-status{font-size:8px;padding:8px}.brand-mark{width:36px;height:36px}.brand strong{font-size:12px}.brand small{font-size:8px}.hero{padding:30px 0 22px}.hero h1{letter-spacing:-1.5px}.hero p{font-size:12px}.panel{padding:15px;border-radius:16px}.panel-heading h2{font-size:16px}#stage{height:220px}.metrics{gap:6px}.metric{padding:10px 8px}.metric span{font-size:8px}.metric strong{font-size:16px}.compare-row{gap:10px;font-size:10px}.toggle{margin-left:0}.lower-grid{gap:13px}.formula-strip{padding:20px}.formula-strip h2{font-size:20px}footer{font-size:8px;gap:10px}.desktop-only{display:none}}

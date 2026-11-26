@@ -1,223 +1,1188 @@
+
+/* =========================================================
+   SPRING LAB — EL GAME FEEL
+   Hoja de estilos principal
+   Diseño responsive para escritorio, tablet y móvil
+========================================================= */
+
+/* =========================================================
+   1. FUENTES Y VARIABLES
+========================================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090e1c;--panel:#10182a;--panel2:#0c1424;--line:#253149;--text:#edf4ff;--muted:#8997b2;--cyan:#67e8f9;--violet:#a78bfa;--green:#6ee7b7;--orange:#fbbf24}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#182541 0%,var(--bg) 55%);color:var(--text);font-family:Manrope,system-ui,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.app-shell{max-width:1240px;margin:auto;padding:0 28px}
-.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293d}
-.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#122b40;color:var(--cyan);font-size:31px;font-weight:800;box-shadow:inset 0 0 0 1px #24485c}
-.brand strong{display:block;font-size:15px;letter-spacing:2px}.brand small{display:block;font:10px 'DM Mono',monospace;letter-spacing:1.6px;color:var(--muted);margin-top:3px}
-.top-status{font:10px 'DM Mono',monospace;letter-spacing:1px;color:#a8b6cd;border:1px solid #2a3952;border-radius:30px;padding:10px 13px}
-.live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:8px;box-shadow:0 0 12px #6ee7b766}
-.hero{padding:42px 0 30px}.eyebrow,.section-kicker,.preset-title{font:10px 'DM Mono',monospace;letter-spacing:1.7px;color:var(--cyan)}
-.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-2.5px;line-height:1.08;margin:14px 0}
-.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.8;font-size:14px;margin:0}
-.main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:18px}
-.panel{background:linear-gradient(145deg,#121b2e,#0e1626);border:1px solid #26334b;border-radius:20px;padding:21px;box-shadow:0 18px 55px #00000016}
-.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.panel-heading h2{font-size:18px;margin:6px 0 0;letter-spacing:-.5px}
-.icon-button{border:1px solid #34425b;background:#172238;color:#cbd5e1;border-radius:11px;width:38px;height:38px;font-size:24px}
-.stage-wrap{position:relative;border:1px solid #253149;border-radius:15px;overflow:hidden;background:#0a1120}
-#stage{display:block;width:100%;height:260px;touch-action:manipulation;cursor:crosshair}
-.stage-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:10px 'DM Mono',monospace;color:#8190aa;pointer-events:none}
-.hint-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:6px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.metric{padding:12px 13px;border-radius:12px;background:#0b1322;border:1px solid #1d2a40}.metric span{display:block;font:9px 'DM Mono',monospace;letter-spacing:.8px;color:var(--muted)}.metric strong{display:block;font:20px 'DM Mono',monospace;margin-top:7px;color:#eaf5ff}
-.compare-row{display:flex;align-items:center;gap:17px;flex-wrap:wrap;color:#aab6ca;font-size:11px}.compare-row>div{display:flex;align-items:center;gap:7px}
-.legend{display:inline-block;width:17px;height:3px;border-radius:5px}.spring-legend{background:var(--cyan)}.linear-legend{background:var(--violet)}.target-legend{background:var(--orange)}
-.toggle{display:flex;align-items:center;gap:7px;margin-left:auto;cursor:pointer}.toggle input{accent-color:var(--cyan)}
-.controls-panel{display:flex;flex-direction:column}
-.control-block{padding:17px 0;border-bottom:1px solid #243047}.control-label{display:flex;align-items:center;justify-content:space-between;font-size:13px}.control-label i{color:var(--cyan);font-style:normal}.control-label output{font:13px 'DM Mono',monospace;color:var(--cyan);background:#12273a;padding:6px 9px;border-radius:7px}
-input[type=range]{width:100%;accent-color:var(--cyan);margin:18px 0 8px;cursor:pointer}
-.range-ends{display:flex;justify-content:space-between;color:#75839c;font-size:10px}
-.regime-card{display:flex;align-items:center;gap:12px;padding:14px;margin:17px 0;border:1px solid #2a3a53;background:#0c1525;border-radius:13px}.regime-icon{display:grid;place-items:center;width:36px;height:36px;background:#17283c;border-radius:10px;color:var(--cyan);font-size:23px}.regime-card strong{font-size:12px}.regime-card p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}
-.preset-title{font-size:9px;color:#8c9bb4;margin:3px 0 11px}.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{background:#111c30;border:1px solid #2b3850;border-radius:12px;padding:12px 5px;color:#dbe8fa;display:flex;align-items:center;flex-direction:column;gap:5px}.preset:hover,.preset.active{border-color:var(--cyan);background:#14283a}.preset-symbol{font-size:20px;color:var(--cyan)}.preset strong{font-size:10px}.preset small{font:9px 'DM Mono',monospace;color:var(--muted)}
-.control-note{font-size:10px;line-height:1.6;color:#8290a8;margin-top:auto;padding-top:17px}.control-note span{color:var(--cyan);margin-right:5px}
-.lower-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
-#graph{width:100%;height:220px;display:block}.mini-badge{font:10px 'DM Mono',monospace;color:var(--cyan);border:1px solid #28455a;background:#12283a;padding:7px 10px;border-radius:8px}
-.graph-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:7px}.graph-legend span{display:flex;align-items:center;gap:7px}
-.application-list{display:flex;flex-direction:column;gap:8px}.application{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#0d1626;border:1px solid #243149;border-radius:12px;padding:12px;color:inherit}.application.active,.application:hover{border-color:#526184;background:#141f33}.app-icon{display:grid;place-items:center;width:35px;height:35px;background:#1b2940;border-radius:10px;color:var(--violet);font-size:17px}.application strong{display:block;font-size:12px}.application small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.app-arrow{margin-left:auto;color:#6e7f9c}.app-explanation{font-size:11px;line-height:1.7;color:#95a3bb;margin:13px 2px 0}
-.formula-strip{margin:18px 0 28px;padding:27px 30px;border:1px solid #2b3b54;border-radius:18px;background:linear-gradient(110deg,#101c30,#11172a);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.formula-strip h2{font-size:22px;line-height:1.35;letter-spacing:-.6px;margin:8px 0}.formula-strip h2 span{color:var(--cyan)}.formula{font:clamp(16px,2vw,22px) 'DM Mono',monospace;color:#d9e9ff;white-space:nowrap}.formula-strip p{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
 
-/* =====================================
-   PESTAÑAS DE SPRING LAB
-   ===================================== */
+:root {
+    --bg: #090e1c;
+    --panel: #10182a;
+    --panel2: #0c1424;
+    --line: #253149;
 
-.game-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 25px auto;
-  padding: 0 12px;
+    --text: #edf4ff;
+    --muted: #8997b2;
+
+    --cyan: #67e8f9;
+    --violet: #a78bfa;
+    --green: #6ee7b7;
+    --orange: #fbbf24;
+
+    --danger: #fb7185;
+
+    --radius: 20px;
+    --transition: 0.25s ease;
 }
 
-.game-tab {
-  border: 1px solid #35436a;
-  background: #141c35;
-  color: #cbd5e1;
-  padding: 12px 20px;
-  border-radius: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
+/* =========================================================
+   2. CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
 }
 
-.game-tab:hover {
-  transform: translateY(-2px);
-  border-color: #8b5cf6;
+html {
+    scroll-behavior: smooth;
 }
 
-.game-tab.active {
-  color: white;
-  background: linear-gradient(135deg, #7c3aed, #2563eb);
-  border-color: transparent;
-  box-shadow: 0 0 22px #7c3aed55;
+body {
+    margin: 0;
+    min-width: 320px;
+    background:
+        radial-gradient(
+            ellipse at 50% -20%,
+            #182541 0%,
+            var(--bg) 55%
+        );
+    color: var(--text);
+    font-family: Manrope, system-ui, sans-serif;
+    overflow-x: hidden;
 }
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+img,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 1240px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+/* =========================================================
+   3. BARRA SUPERIOR
+========================================================= */
+
+.topbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #1e293d;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #122b40;
+    color: var(--cyan);
+    font-size: 31px;
+    font-weight: 800;
+    box-shadow: inset 0 0 0 1px #24485c;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 1.6px;
+}
+
+.top-status {
+    padding: 10px 13px;
+    border: 1px solid #2a3952;
+    border-radius: 30px;
+    color: #a8b6cd;
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px #6ee7b766;
+}
+
+/* =========================================================
+   4. PRESENTACIÓN PRINCIPAL
+========================================================= */
+
+.hero {
+    padding: 42px 0 30px;
+}
+
+.eyebrow,
+.section-kicker,
+.preset-title {
+    color: var(--cyan);
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 1.7px;
+}
+
+.hero h1 {
+    margin: 14px 0;
+    font-size: clamp(34px, 5vw, 58px);
+    letter-spacing: -2.5px;
+    line-height: 1.08;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   5. NAVEGACIÓN POR PESTAÑAS
+========================================================= */
+
+.main-navigation,
+.tabs,
+.tab-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.main-navigation button,
+.tabs button,
+.tab-navigation button {
+    padding: 12px 18px;
+    border: 1px solid #293850;
+    border-radius: 12px;
+    background: #111c30;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.main-navigation button:hover,
+.tabs button:hover,
+.tab-navigation button:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+}
+
+.main-navigation button.active,
+.tabs button.active,
+.tab-navigation button.active {
+    border-color: var(--cyan);
+    background: #14283a;
+    color: var(--cyan);
+    box-shadow: 0 0 18px #67e8f915;
+}
+
+/* Paneles de las pestañas */
 
 .tab-panel {
-  display: none;
-  width: min(1100px, 94%);
-  margin: 0 auto 50px;
+    display: none !important;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
 }
 
 .tab-panel.active {
-  display: block;
+    display: block !important;
 }
 
-.game-heading {
-  text-align: center;
-  margin: 30px 0;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.game-heading h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: #a78bfa;
-  margin-bottom: 10px;
+/* =========================================================
+   6. DISTRIBUCIÓN PRINCIPAL
+========================================================= */
+
+.main-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.55fr)
+        minmax(300px, 0.85fr);
+    gap: 18px;
 }
 
-.game-heading p {
-  color: #cbd5e1;
-  font-size: 1.05rem;
+/* =========================================================
+   7. PANELES GENERALES
+========================================================= */
+
+.panel {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #26334b;
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #121b2e, #0e1626);
+    box-shadow: 0 18px 55px #00000016;
 }
 
-.game-card,
-.theory-card {
-  background: #111a32;
-  border: 1px solid #2c395c;
-  border-radius: 22px;
-  padding: 20px;
-  margin-bottom: 24px;
-  box-shadow: 0 15px 40px #00000025;
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+    margin: 6px 0 0;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+}
+
+.icon-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #34425b;
+    border-radius: 11px;
+    background: #172238;
+    color: #cbd5e1;
+    font-size: 24px;
+    transition: var(--transition);
+}
+
+.icon-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* =========================================================
+   8. SIMULADOR PRINCIPAL
+========================================================= */
+
+.stage-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #253149;
+    border-radius: 15px;
+    background: #0a1120;
+}
+
+#stage {
+    display: block;
+    width: 100%;
+    height: 260px;
+    touch-action: manipulation;
+    cursor: crosshair;
+}
+
+.stage-hint {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    color: #8190aa;
+    font: 10px 'DM Mono', monospace;
+    text-align: center;
+    pointer-events: none;
+}
+
+.hint-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+}
+
+/* =========================================================
+   9. MÉTRICAS
+========================================================= */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.metric {
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #1d2a40;
+    border-radius: 12px;
+    background: #0b1322;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: 0.8px;
+}
+
+.metric strong {
+    display: block;
+    margin-top: 7px;
+    color: #eaf5ff;
+    font: 20px 'DM Mono', monospace;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   10. COMPARACIONES Y LEYENDAS
+========================================================= */
+
+.compare-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    color: #aab6ca;
+    font-size: 11px;
+}
+
+.compare-row > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend {
+    display: inline-block;
+    width: 17px;
+    height: 3px;
+    border-radius: 5px;
+}
+
+.spring-legend {
+    background: var(--cyan);
+}
+
+.linear-legend {
+    background: var(--violet);
+}
+
+.target-legend {
+    background: var(--orange);
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.toggle input {
+    accent-color: var(--cyan);
+}
+
+/* =========================================================
+   11. PANEL DE CONTROLES
+========================================================= */
+
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-block {
+    padding: 17px 0;
+    border-bottom: 1px solid #243047;
+}
+
+.control-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.control-label i {
+    color: var(--cyan);
+    font-style: normal;
+}
+
+.control-label output {
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #12273a;
+    color: var(--cyan);
+    font: 13px 'DM Mono', monospace;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 18px 0 8px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.range-ends {
+    display: flex;
+    justify-content: space-between;
+    color: #75839c;
+    font-size: 10px;
+}
+
+/* =========================================================
+   12. TARJETA DE REGÍMENES
+========================================================= */
+
+.regime-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    padding: 14px;
+    border: 1px solid #2a3a53;
+    border-radius: 13px;
+    background: #0c1525;
+}
+
+.regime-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #17283c;
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.regime-card strong {
+    font-size: 12px;
+}
+
+.regime-card p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   13. PREAJUSTES
+========================================================= */
+
+.preset-title {
+    margin: 3px 0 11px;
+    color: #8c9bb4;
+    font-size: 9px;
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.preset {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px 5px;
+    border: 1px solid #2b3850;
+    border-radius: 12px;
+    background: #111c30;
+    color: #dbe8fa;
+    transition: var(--transition);
+}
+
+.preset:hover,
+.preset.active {
+    border-color: var(--cyan);
+    background: #14283a;
+}
+
+.preset-symbol {
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.preset strong {
+    font-size: 10px;
+}
+
+.preset small {
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+}
+
+.control-note {
+    margin-top: auto;
+    padding-top: 17px;
+    color: #8290a8;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.control-note span {
+    margin-right: 5px;
+    color: var(--cyan);
+}
+
+/* =========================================================
+   14. GRÁFICAS Y APLICACIONES
+========================================================= */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+#graph {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+.mini-badge {
+    padding: 7px 10px;
+    border: 1px solid #28455a;
+    border-radius: 8px;
+    background: #12283a;
+    color: var(--cyan);
+    font: 10px 'DM Mono', monospace;
+}
+
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.graph-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Aplicaciones */
+
+.application-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.application {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #243149;
+    border-radius: 12px;
+    background: #0d1626;
+    color: inherit;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.application.active,
+.application:hover {
+    border-color: #526184;
+    background: #141f33;
+}
+
+.app-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #1b2940;
+    color: var(--violet);
+    font-size: 17px;
+}
+
+.application strong {
+    display: block;
+    font-size: 12px;
+}
+
+.application small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.app-arrow {
+    margin-left: auto;
+    color: #6e7f9c;
+}
+
+.app-explanation {
+    margin: 13px 2px 0;
+    color: #95a3bb;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   15. FÓRMULA FINAL
+========================================================= */
+
+.formula-strip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 28px;
+    padding: 27px 30px;
+    border: 1px solid #2b3b54;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #101c30, #11172a);
+}
+
+.formula-strip h2 {
+    margin: 8px 0;
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+}
+
+.formula-strip h2 span {
+    color: var(--cyan);
+}
+
+.formula {
+    color: #d9e9ff;
+    font: clamp(16px, 2vw, 22px) 'DM Mono', monospace;
+    white-space: nowrap;
+}
+
+.formula-strip p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   16. ESTILOS DE SPRINGSHOT
+========================================================= */
+
+#tab-springShot,
+#tab-springMaster {
+    width: 100%;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.game-container .panel {
+    margin-bottom: 18px;
+}
+
+.game-title {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.8px;
+}
+
+.game-description {
+    margin: 8px 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.game-canvas-container {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #253149;
+    border-radius: 15px;
+    background: #0a1120;
 }
 
 #shotCanvas,
 #masterCanvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 15px;
-  touch-action: none;
-  background: #10172f;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 12px;
+    touch-action: none;
 }
 
-.game-controls,
-.master-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 18px;
+/* Controles de los juegos */
+
+.game-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .game-controls button,
-.master-controls button {
-  background: linear-gradient(135deg, #7c3aed, #2563eb);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 20px;
-  font-weight: 700;
-  cursor: pointer;
+.game-button {
+    padding: 11px 18px;
+    border: 1px solid #34425b;
+    border-radius: 10px;
+    background: #172238;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
 }
 
-.game-controls span,
-.master-controls p {
-  color: #cbd5e1;
+.game-controls button:hover,
+.game-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
 }
 
-.master-controls label {
-  color: #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 220px;
+.game-controls button.primary,
+.game-button.primary {
+    border-color: var(--cyan);
+    background: #123044;
+    color: var(--cyan);
 }
 
-.master-controls input[type="range"] {
-  width: 100%;
-  accent-color: #a78bfa;
+.game-status {
+    margin-top: 15px;
+    padding: 13px;
+    border: 1px solid #28455a;
+    border-radius: 10px;
+    background: #0c1b2a;
+    color: var(--cyan);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.theory-card h2 {
-  color: #a78bfa;
-  margin-bottom: 15px;
+.game-explanation {
+    margin-top: 15px;
+    padding: 15px;
+    border-left: 3px solid var(--violet);
+    border-radius: 0 10px 10px 0;
+    background: #121b2e;
+    color: #aab6ca;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
-.theory-card p {
-  color: #cbd5e1;
-  line-height: 1.7;
+/* =========================================================
+   17. CONTROLES DE SPRING MASTER
+========================================================= */
+
+.master-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 18px;
 }
 
-.equation {
-  background: #080e20;
-  border: 1px solid #303c60;
-  color: #67e8f9;
-  text-align: center;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 800;
-  padding: 18px;
-  border-radius: 14px;
-  margin: 18px 0;
-  overflow-wrap: anywhere;
+.master-control {
+    padding: 15px;
+    border: 1px solid #253149;
+    border-radius: 12px;
+    background: #0c1424;
 }
 
-.live-explanation {
-  background: #1c2947;
-  border-left: 4px solid #a78bfa;
-  color: #e2e8f0;
-  padding: 16px;
-  border-radius: 10px;
-  line-height: 1.6;
-  margin-top: 20px;
+.master-control label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 12px;
 }
 
-@media (max-width: 600px) {
-  .game-tab {
-    flex: 1 1 40%;
-    padding: 10px;
-    font-size: 0.85rem;
-  }
-
-  .game-card,
-  .theory-card {
-    padding: 12px;
-    border-radius: 16px;
-  }
-
-  .game-controls {
-    flex-direction: column;
-  }
-
-  .master-controls label {
-    min-width: 100%;
-  }
+.master-control output {
+    color: var(--cyan);
+    font: 13px 'DM Mono', monospace;
 }
 
-footer{display:flex;justify-content:space-between;border-top:1px solid #1d293d;padding:22px 0 28px;color:#64738d;font:10px 'DM Mono',monospace;letter-spacing:.5px}
-@media(max-width:900px){.main-grid,.lower-grid{grid-template-columns:1fr}.controls-panel{min-height:unset}.formula-strip{grid-template-columns:1fr}.formula{white-space:normal;margin:10px 0}.formula-strip p{grid-column:auto}}
-@media(max-width:560px){.app-shell{padding:0 13px}.topbar{height:70px}.top-status{font-size:8px;padding:8px}.brand-mark{width:36px;height:36px}.brand strong{font-size:12px}.brand small{font-size:8px}.hero{padding:30px 0 22px}.hero h1{letter-spacing:-1.5px}.hero p{font-size:12px}.panel{padding:15px;border-radius:16px}.panel-heading h2{font-size:16px}#stage{height:220px}.metrics{gap:6px}.metric{padding:10px 8px}.metric span{font-size:8px}.metric strong{font-size:16px}.compare-row{gap:10px;font-size:10px}.toggle{margin-left:0}.lower-grid{gap:13px}.formula-strip{padding:20px}.formula-strip h2{font-size:20px}footer{font-size:8px;gap:10px}.desktop-only{display:none}}
+.master-control input[type="range"] {
+    margin: 15px 0 8px;
+}
+
+.master-control small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   18. BOTONES GENERALES
+========================================================= */
+
+button {
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================================
+   19. PIE DE PÁGINA
+========================================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 0 28px;
+    border-top: 1px solid #1d293d;
+    color: #64738d;
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   20. TABLETS Y PANTALLAS MEDIANAS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .main-grid,
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls-panel {
+        min-height: unset;
+    }
+
+    .formula-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .formula {
+        margin: 10px 0;
+        white-space: normal;
+    }
+
+    .formula-strip p {
+        grid-column: auto;
+    }
+
+    .app-shell {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+}
+
+/* =========================================================
+   21. CELULARES
+========================================================= */
+
+@media (max-width: 560px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .app-shell {
+        padding: 0 13px;
+    }
+
+    /* Barra superior */
+
+    .topbar {
+        min-height: 70px;
+    }
+
+    .top-status {
+        padding: 8px;
+        font-size: 8px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 25px;
+    }
+
+    .brand strong {
+        font-size: 12px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    /* Presentación */
+
+    .hero {
+        padding: 30px 0 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 9vw, 42px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    /* Navegación */
+
+    .main-navigation,
+    .tabs,
+    .tab-navigation {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .main-navigation button,
+    .tabs button,
+    .tab-navigation button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Paneles */
+
+    .panel {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .panel-heading h2 {
+        font-size: 16px;
+    }
+
+    /* Simulador */
+
+    #stage {
+        height: 220px;
+    }
+
+    /* Métricas */
+
+    .metrics {
+        gap: 6px;
+    }
+
+    .metric {
+        padding: 10px 8px;
+    }
+
+    .metric span {
+        font-size: 8px;
+    }
+
+    .metric strong {
+        font-size: 16px;
+    }
+
+    /* Leyendas */
+
+    .compare-row {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .toggle {
+        margin-left: 0;
+    }
+
+    /* Gráficas */
+
+    #graph {
+        height: 190px;
+    }
+
+    .lower-grid {
+        gap: 13px;
+    }
+
+    /* Fórmulas */
+
+    .formula-strip {
+        padding: 20px;
+    }
+
+    .formula-strip h2 {
+        font-size: 20px;
+    }
+
+    /* Juegos */
+
+    .game-title {
+        font-size: 20px;
+    }
+
+    .game-description {
+        font-size: 12px;
+    }
+
+    .game-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game-controls button,
+    .game-button {
+        width: 100%;
+    }
+
+    .master-controls {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pie */
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .desktop-only {
+        display: none !important;
+    }
+
+}
+
+/* =========================================================
+   22. CELULARES PEQUEÑOS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .app-shell {
+        padding: 0 10px;
+    }
+
+    .brand strong {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .brand small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .top-status {
+        font-size: 7px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .metric strong {
+        font-size: 14px;
+    }
+
+    .metric span {
+        font-size: 7px;
+    }
+
+    .preset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================================
+   23. ACCESIBILIDAD Y MOVIMIENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

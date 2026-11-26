@@ -1,0 +1,838 @@
+
+/* =========================================================
+   SPRING LAB - ESTILOS DE LOS JUEGOS
+========================================================= */
+
+:root {
+  --game-bg: #0b1325;
+  --game-panel: #111d32;
+  --game-panel-light: #17263d;
+  --game-border: #293c56;
+  --game-text: #edf5ff;
+  --game-muted: #9aacc3;
+  --game-blue: #55c8ff;
+  --game-blue-dark: #168bda;
+  --game-yellow: #ffcb66;
+  --game-green: #34d399;
+  --game-orange: #f59e0b;
+}
+
+/* =========================================================
+   CONTENEDOR GENERAL
+========================================================= */
+
+.game-shell {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+  padding: 30px 22px 55px;
+  color: var(--game-text);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+.game-shell *,
+.game-shell *::before,
+.game-shell *::after {
+  box-sizing: border-box;
+}
+
+.game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.game-heading h1 {
+  margin: 7px 0 10px;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: #f5f9ff;
+}
+
+.game-heading p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--game-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.game-eyebrow {
+  display: block;
+  color: var(--game-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.game-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 85px;
+  width: 85px;
+  height: 85px;
+  border: 1px solid rgba(85, 200, 255, .3);
+  border-radius: 24px;
+  background: rgba(85, 200, 255, .07);
+  color: var(--game-blue);
+  font-family: "DM Mono", monospace;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   INSTRUCCIONES
+========================================================= */
+
+.game-instructions {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 19px 21px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(85, 200, 255, .23);
+  border-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    rgba(85, 200, 255, .10),
+    rgba(85, 200, 255, .025)
+  );
+}
+
+.instruction-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: rgba(85, 200, 255, .15);
+  color: var(--game-blue);
+  font-size: 19px;
+}
+
+.game-instructions strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.game-instructions p {
+  margin: 0;
+  color: var(--game-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   DISTRIBUCIÓN
+========================================================= */
+
+.shot-layout,
+.master-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(285px, .85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.game-main-column,
+.game-side-column {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.game-card {
+  min-width: 0;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--game-border);
+  border-radius: 19px;
+  background: var(--game-panel);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+}
+
+.game-card h2 {
+  margin: 5px 0 0;
+  color: var(--game-text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.game-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.game-subtitle {
+  margin: 8px 0 0;
+  color: var(--game-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid rgba(52, 211, 153, .25);
+  border-radius: 30px;
+  background: rgba(52, 211, 153, .07);
+  color: var(--game-green);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.live-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--game-green);
+  box-shadow: 0 0 10px var(--game-green);
+}
+
+/* =========================================================
+   CANVAS DE JUEGO
+========================================================= */
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 440;
+  border: 1px solid rgba(148, 163, 184, .15);
+  border-radius: 13px;
+  background: #0b1325;
+  touch-action: none;
+}
+
+#masterCanvas {
+  aspect-ratio: 900 / 430;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.shot-controls-row,
+.master-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.game-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+
+.game-button:hover {
+  transform: translateY(-2px);
+}
+
+.game-button:active {
+  transform: translateY(0);
+}
+
+.game-button.primary {
+  background: var(--game-blue);
+  color: #061525;
+}
+
+.game-button.primary:hover {
+  background: #8cddff;
+}
+
+.game-button.secondary {
+  border-color: var(--game-border);
+  background: var(--game-panel-light);
+  color: var(--game-text);
+}
+
+.game-button.secondary:hover {
+  border-color: var(--game-blue);
+  background: rgba(85, 200, 255, .09);
+}
+
+.game-hint {
+  flex: 1;
+  color: var(--game-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   MÉTRICAS SPRINGSHOT
+========================================================= */
+
+.shot-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, .13);
+  border-radius: 13px;
+  background: var(--game-panel-light);
+}
+
+.metric-box span {
+  color: var(--game-muted);
+  font-size: 11px;
+}
+
+.metric-box strong {
+  color: var(--game-blue);
+  font-family: "DM Mono", monospace;
+  font-size: clamp(17px, 2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.metric-box small {
+  color: #71869f;
+  font-size: 10px;
+}
+
+/* =========================================================
+   CONTROLES
+========================================================= */
+
+.game-control {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.game-control:last-of-type {
+  border-bottom: 0;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.control-label label {
+  color: #c6d4e7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.control-label strong {
+  color: var(--game-blue);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.game-control input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  border-radius: 10px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #2b405b;
+  cursor: pointer;
+}
+
+.game-control input[type="range"]::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  border: 3px solid #e9f8ff;
+  border-radius: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--game-blue-dark);
+  box-shadow: 0 0 12px rgba(85, 200, 255, .45);
+}
+
+.game-control input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 3px solid #e9f8ff;
+  border-radius: 50%;
+  background: var(--game-blue-dark);
+  box-shadow: 0 0 12px rgba(85, 200, 255, .45);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  color: #71869f;
+  font-size: 9px;
+}
+
+/* =========================================================
+   ECUACIONES
+========================================================= */
+
+.equation-box {
+  padding: 17px;
+  margin-top: 15px;
+  border: 1px solid rgba(85, 200, 255, .18);
+  border-radius: 13px;
+  background: rgba(85, 200, 255, .055);
+}
+
+.equation-title {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--game-blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.equation {
+  color: #f2f8ff;
+  font-family: "DM Mono", monospace;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.equation-small {
+  font-size: clamp(17px, 2vw, 23px);
+}
+
+.equation-box p {
+  margin: 11px 0 0;
+  color: var(--game-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   EXPLICACIONES
+========================================================= */
+
+.explanation-card {
+  border-color: rgba(255, 203, 102, .23);
+}
+
+.explanation-card .game-eyebrow {
+  color: var(--game-yellow);
+}
+
+.dynamic-explanation {
+  margin-top: 15px;
+  color: #c2d0e2;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.dynamic-explanation p {
+  margin: 0 0 12px;
+}
+
+.dynamic-explanation strong {
+  color: #f3f7ff;
+}
+
+.physics-note {
+  padding: 12px;
+  border-left: 3px solid var(--game-yellow);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 203, 102, .07);
+  color: #e8c98f;
+}
+
+/* =========================================================
+   GRÁFICAS
+========================================================= */
+
+.game-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 700 / 230;
+  border: 1px solid rgba(148, 163, 184, .13);
+  border-radius: 12px;
+  background: #0c172a;
+}
+
+.chart-explanation {
+  padding: 14px 15px;
+  margin-top: 14px;
+  border-radius: 11px;
+  background: rgba(85, 200, 255, .055);
+}
+
+.chart-explanation strong {
+  color: var(--game-blue);
+  font-size: 11px;
+}
+
+.chart-explanation p {
+  margin: 7px 0 0;
+  color: var(--game-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--game-muted);
+  font-size: 10px;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.blue {
+  background: var(--game-blue);
+  box-shadow: 0 0 9px var(--game-blue);
+}
+
+/* =========================================================
+   PUNTAJE
+========================================================= */
+
+.shot-score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.shot-score > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid var(--game-border);
+  border-radius: 12px;
+  background: var(--game-panel-light);
+}
+
+.shot-score span {
+  color: var(--game-muted);
+  font-size: 10px;
+}
+
+.shot-score strong {
+  color: var(--game-yellow);
+  font-family: "DM Mono", monospace;
+  font-size: 25px;
+}
+
+/* =========================================================
+   SPRING MASTER
+========================================================= */
+
+.master-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  border: 1px solid rgba(85, 200, 255, .18);
+  border-radius: 12px;
+  background: rgba(85, 200, 255, .055);
+}
+
+.master-status span {
+  color: var(--game-muted);
+  font-size: 11px;
+}
+
+.master-status strong {
+  color: var(--game-green);
+  font-size: 12px;
+}
+
+/* =========================================================
+   RESULTADOS SPRING MASTER
+========================================================= */
+
+.result-list {
+  display: grid;
+  gap: 0;
+  margin-top: 15px;
+}
+
+.result-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.result-list > div:last-child {
+  border-bottom: 0;
+}
+
+.result-list span {
+  color: var(--game-muted);
+  font-size: 10px;
+}
+
+.result-list strong {
+  color: var(--game-blue);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* =========================================================
+   COMPARACIÓN DE AMORTIGUAMIENTOS
+========================================================= */
+
+.regime-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.regime-card {
+  padding: 17px 13px;
+  border: 1px solid var(--game-border);
+  border-radius: 13px;
+  background: var(--game-panel-light);
+}
+
+.regime-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  margin-bottom: 13px;
+  border-radius: 10px;
+  background: rgba(85, 200, 255, .1);
+  color: var(--game-blue);
+  font-size: 20px;
+}
+
+.regime-card strong {
+  display: block;
+  color: #e8f1ff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.regime-card p {
+  min-height: 60px;
+  margin: 8px 0;
+  color: var(--game-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.regime-card small {
+  color: var(--game-yellow);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+  .shot-layout,
+  .master-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr);
+  }
+
+  .game-shell {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .game-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 800px) {
+  .shot-layout,
+  .master-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .game-side-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .game-side-column > .game-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .game-heading h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .game-shell {
+    padding: 22px 10px 40px;
+  }
+
+  .game-heading {
+    align-items: flex-start;
+  }
+
+  .game-heading h1 {
+    font-size: 2.15rem;
+  }
+
+  .game-heading p {
+    font-size: 12px;
+  }
+
+  .game-number {
+    flex-basis: 55px;
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    font-size: 23px;
+  }
+
+  .game-instructions {
+    padding: 14px;
+  }
+
+  .game-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .game-card h2 {
+    font-size: 16px;
+  }
+
+  .game-card-header {
+    align-items: flex-start;
+  }
+
+  .live-tag {
+    font-size: 8px;
+  }
+
+  .game-side-column {
+    grid-template-columns: 1fr;
+  }
+
+  .game-side-column > .game-card:first-child {
+    grid-column: auto;
+  }
+
+  .shot-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .metric-box {
+    padding: 12px;
+  }
+
+  .metric-box strong {
+    font-size: 16px;
+  }
+
+  .regime-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .regime-card p {
+    min-height: auto;
+  }
+
+  .equation {
+    font-size: 23px;
+  }
+
+  .equation-small {
+    font-size: 17px;
+  }
+
+  .master-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .master-actions .game-button:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .master-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-list > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .shot-controls-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .shot-controls-row .game-button {
+    width: 100%;
+  }
+}
